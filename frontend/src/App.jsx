@@ -139,7 +139,10 @@ export default function App() {
   useEffect(() => {
     if (!session?.accessToken) return;
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${protocol}//${window.location.host}/ws?token=${encodeURIComponent(session.accessToken)}`;
+    const wsBase = import.meta.env.VITE_WS_URL
+      ? import.meta.env.VITE_WS_URL.replace(/\/$/, '')
+      : `${protocol}//${window.location.host}`;
+    const wsUrl = `${wsBase}/ws?token=${encodeURIComponent(session.accessToken)}`;
     const ws = new WebSocket(wsUrl);
 
     ws.onopen = () => setWsConnected(true);
