@@ -300,6 +300,7 @@ export default function App() {
             tenant={session.tenant}
             quotesMap={quotesMap}
             lastDomainEvent={lastDomainEvent}
+            wsConnected={wsConnected}
           />
         )}
         {activeTab === 'BROKER' && <BrokerAdminPortal token={session.accessToken} />}

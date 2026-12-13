@@ -20,7 +20,7 @@ import { apiFetch } from '../api/client';
 import CandlestickChart from './CandlestickChart';
 import AiCopilotPanel from './AiCopilotPanel';
 
-export default function TraderTerminal({ token, user, tenant, quotesMap, lastDomainEvent }) {
+export default function TraderTerminal({ token, user, tenant, quotesMap, lastDomainEvent, wsConnected }) {
   const [accounts, setAccounts] = useState([]);
   const [selectedAccountId, setSelectedAccountId] = useState('');
   const [summary, setSummary] = useState(null);
@@ -104,6 +104,17 @@ export default function TraderTerminal({ token, user, tenant, quotesMap, lastDom
       loadAll(selectedAccountId);
     }
   }, [lastDomainEvent]);
+
+  // Fallback polling when WebSocket is unavailable (e.g. serverless deployment)
+  useEffect(() => {
+    if (wsConnected) return;
+    const id = setInterval(() => {
+      apiFetch('/instruments', { token })
+        .then((res) => setInstruments(res.instruments || []))
+        .catch(() => {});
+    }, 4000);
+    return () => clearInterval(id);
+  }, [wsConnected, token]);
 
   // Load candles for selected instrument & timeframe
   useEffect(() => {
