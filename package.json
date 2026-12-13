@@ -1,0 +1,14 @@
+{
+  "name": "traide-online-monorepo",
+  "version": "1.2.0",
+  "private": true,
+  "description": "TrAIde.Online - Multi-Broker Demo Trading Platform (MERN Stack)",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "build:frontend": "npm --prefix frontend run build",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test"
+  }
+}
