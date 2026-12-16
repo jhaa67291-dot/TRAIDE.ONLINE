@@ -1,0 +1,9 @@
+Role,Full Name,Email,Password,Tenant ID,Tenant Name,Demo Account Number,Initial Demo Balance (USD),Leverage,Portal / Access Scope,Sample Data / Notes
+SUPER_ADMIN,Aarav Mehta (Super Admin),superadmin@traide.online,Demo@1234,tenant_alpha,Platform / AlphaFX Markets (Demo),N/A,0.00,N/A,Super Admin & Connector Control Plane,"Provisions tenants, manages plans, tests connectors & fault injection"
+BROKER_ADMIN,Priya Nair (Broker Admin),admin@alphafx.demo,Demo@1234,tenant_alpha,AlphaFX Markets (Demo),N/A,0.00,N/A,Broker Admin Portal,"Manages users, demo accounts, instruments, spreads, risk limits & audit"
+DEALER,Rohan Kapoor (Dealing Desk),dealer@alphafx.demo,Demo@1234,tenant_alpha,AlphaFX Markets (Demo),N/A,0.00,N/A,Dealer & Risk Surveillance,"Monitors order blotter, net exposure, reconciliation & kill switch"
+RISK_MANAGER,Elena Vance (Risk Manager),risk@alphafx.demo,Demo@1234,tenant_alpha,AlphaFX Markets (Demo),N/A,0.00,N/A,Dealer & Risk Surveillance,"Monitors margin, exposure limits, kill switch & reconciliation"
+IB_PARTNER,Vikram Singh (IB Partner),partner@alphafx.demo,Demo@1234,tenant_alpha,AlphaFX Markets (Demo),N/A,0.00,N/A,Partner / IB Portal,"Referral code ALPHAPARTNER26; tracks attributed trader Arjun Sharma (25% rebate)"
+AUDITOR,Sonia Patel (Compliance Auditor),auditor@alphafx.demo,Demo@1234,tenant_alpha,AlphaFX Markets (Demo),N/A,0.00,N/A,Compliance & Audit (Read-Only),"Read-only access to order blotter, margin, exposure & audit trails"
+TRADER,Arjun Sharma (Demo Trader),trader@alphafx.demo,Demo@1234,tenant_alpha,AlphaFX Markets (Demo),AFX-DEMO-10042,50000.00,100x,Trader Terminal,"Attributed to IB Partner Vikram Singh; trades 8 simulated instruments"
+TRADER,Marcus Chen (Vanguard Trader),trader@vanguard.demo,Demo@1234,tenant_vanguard,Vanguard Prime Brokers (Demo),VGD-DEMO-88011,25000.00,50x,Trader Terminal,"Isolated 2nd tenant account; MockLP adapter; 0.3 bps markup"
